@@ -692,7 +692,6 @@ public class Helper
         if (AnimationEnt.Entity != null)AnimationEnt.Entity.Name = uniqueName;
         AnimationEnt.Spawnflags = 256u;
         AnimationEnt.RenderMode = RenderMode_t.kRenderNone;
-        AnimationEnt.NoGhostCollision = true;
         AnimationEnt.Collision.CollisionGroup = 0;
         AnimationEnt.UseAnimGraph = false;
         AnimationEnt.SetModel(Configs.GetConfigData().Revive_ModelAnimation);
@@ -928,7 +927,7 @@ public class Helper
         line.Width = 2f;
         line.EndWidth = 2f;
         line.Render = Configs.GetConfigData().DeadBody_Arrow_Color.ToColor();
-        line.RenderMode = RenderMode_t.kRenderTransAdd;
+        line.RenderMode = RenderMode_t.kRenderTransAlpha;
 
         line.My_Teleport(position: basePos);
         
@@ -963,7 +962,7 @@ public class Helper
         wing1.Width = 2f;
         wing1.EndWidth = 2f;
         wing1.Render = Configs.GetConfigData().DeadBody_Arrow_Color.ToColor();
-        wing1.RenderMode = RenderMode_t.kRenderTransAdd;
+        wing1.RenderMode = RenderMode_t.kRenderTransAlpha;
 
         wing1.My_Teleport(position: origin);
         wing1.EndPos.X = wing1X;
@@ -979,7 +978,7 @@ public class Helper
         wing2.Width = 2f;
         wing2.EndWidth = 2f;
         wing2.Render = Configs.GetConfigData().DeadBody_Arrow_Color.ToColor();
-        wing2.RenderMode = RenderMode_t.kRenderTransAdd;
+        wing2.RenderMode = RenderMode_t.kRenderTransAlpha;
 
         wing2.My_Teleport(position: origin);
         wing2.EndPos.X = wing2X;
