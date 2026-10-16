@@ -43,7 +43,7 @@ public class MainPlugin : BasePlugin
         RegisterListener<Listeners.OnMapEnd>(OnMapEnd);
         RegisterListener<Listeners.OnTick>(OnTick);
 
-        VirtualFunctions.CBaseEntity_TakeDamageOldFunc.Hook(OnTakeDamage, HookMode.Pre);
+        RegisterListener<Listeners.OnEntityTakeDamagePre>(OnTakeDamage);
 
         if(hotReload)
         {
@@ -60,6 +60,8 @@ public class MainPlugin : BasePlugin
 
     public void OnServerPrecacheResources(ResourceManifest manifest)
     {
+        manifest.AddResource("soundevents/game_sounds_player.vsndevts");
+
         try
         {
             string filePath = Path.Combine(ModuleDirectory, "config/ServerPrecacheResources.txt");
@@ -77,14 +79,12 @@ public class MainPlugin : BasePlugin
         }
     }
 
-    private HookResult OnTakeDamage(DynamicHook hook)
+    private HookResult OnTakeDamage(CEntityInstance ent, CTakeDamageInfo damageinfo)
     {
         if(!Configs.GetConfigData().Revive_BlockDamageOnReviving) return HookResult.Continue;
 
-        var ent = hook.GetParam<CEntityInstance>(0);
         if (ent == null || !ent.IsValid || ent.DesignerName != "player") return HookResult.Continue;
 
-        var damageinfo = hook.GetParam<CTakeDamageInfo>(1);
         if(damageinfo == null) return HookResult.Continue;
 
         var pawn = ent.As<CCSPlayerPawn>();
@@ -422,7 +422,6 @@ public class MainPlugin : BasePlugin
 
     public override void Unload(bool hotReload)
     {
-        VirtualFunctions.CBaseEntity_TakeDamageOldFunc.Unhook(OnTakeDamage, HookMode.Pre);
         Helper.ClearVariables();
     }
 
