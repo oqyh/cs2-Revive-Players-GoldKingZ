@@ -60,6 +60,8 @@ public class MainPlugin : BasePlugin
 
     public void OnServerPrecacheResources(ResourceManifest manifest)
     {
+        manifest.AddResource("soundevents/game_sounds_player.vsndevts");
+
         try
         {
             string filePath = Path.Combine(ModuleDirectory, "config/ServerPrecacheResources.txt");

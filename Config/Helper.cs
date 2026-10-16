@@ -614,7 +614,7 @@ public class Helper
 
         RemoveBeams(playerdead);
 
-        
+        PlayReviveSound(playerdead);
 
         if (Configs.GetConfigData().Revive_Limit > 0)
         {
@@ -1075,5 +1075,15 @@ public class Helper
                 }
             }
         }
+    }
+
+    public static void PlayReviveSound (CCSPlayerController player)
+    {
+        Server.NextFrame(() =>
+        {
+            if (!player.IsValid(true)) return;
+            RecipientFilter filter = [player];
+            player.EmitSound("Player.Respawn", filter, 1.0f);
+        });
     }
 }
